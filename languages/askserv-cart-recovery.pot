@@ -1,0 +1,1199 @@
+# Copyright (C) 2026 ASKSERV
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ASKSERV Cart Recovery 1.0.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/askserv-cart-recovery\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T12:37:24+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: askserv-cart-recovery\n"
+
+#. Plugin Name of the plugin
+#: askserv-cart-recovery.php
+msgid "ASKSERV Cart Recovery"
+msgstr ""
+
+#. Description of the plugin
+#: askserv-cart-recovery.php
+msgid "Recovers abandoned WooCommerce carts with reminder emails, a personal coupon, WhatsApp and SMS, and a clear report of the money that came back."
+msgstr ""
+
+#. Author of the plugin
+#: askserv-cart-recovery.php
+msgid "ASKSERV"
+msgstr ""
+
+#. Author URI of the plugin
+#: askserv-cart-recovery.php
+msgid "https://ask-serv.com/"
+msgstr ""
+
+#: includes/class-admin.php:41
+msgid "Results"
+msgstr ""
+
+#: includes/class-admin.php:42
+msgid "Carts"
+msgstr ""
+
+#: includes/class-admin.php:43
+msgid "Messages"
+msgstr ""
+
+#: includes/class-admin.php:44
+#: includes/class-screens.php:470
+msgid "Coupon"
+msgstr ""
+
+#: includes/class-admin.php:45
+#: includes/class-reports.php:159
+#: includes/class-reports.php:193
+#: includes/class-screens.php:782
+#: includes/class-screens.php:784
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/class-admin.php:46
+#: includes/class-reports.php:160
+#: includes/class-reports.php:196
+#: includes/class-screens.php:786
+msgid "SMS"
+msgstr ""
+
+#: includes/class-admin.php:47
+msgid "Consent & privacy"
+msgstr ""
+
+#: includes/class-admin.php:48
+msgid "Status & tools"
+msgstr ""
+
+#: includes/class-admin.php:98
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:109
+msgid "Light"
+msgstr ""
+
+#: includes/class-admin.php:110
+msgid "Dark"
+msgstr ""
+
+#: includes/class-admin.php:111
+msgid "Match device"
+msgstr ""
+
+#: includes/class-admin.php:140
+msgid "is ready. Three reminder emails and a personal coupon are already set up."
+msgstr ""
+
+#: includes/class-admin.php:142
+msgid "Open the setup guide"
+msgstr ""
+
+#: includes/class-admin.php:144
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-admin.php:178
+msgid "Abandoned cart recovery"
+msgstr ""
+
+#: includes/class-admin.php:179
+msgid "Reminders paused"
+msgstr ""
+
+#. translators: %s: time ago.
+#: includes/class-admin.php:179
+#: includes/class-screens.php:777
+msgid "Running"
+msgstr ""
+
+#: includes/class-admin.php:180
+#: includes/class-screens.php:809
+msgid "Setup guide"
+msgstr ""
+
+#: includes/class-admin.php:192
+msgid "You have unsaved changes."
+msgstr ""
+
+#: includes/class-admin.php:193
+#: includes/class-screens.php:519
+#: includes/class-screens.php:566
+#: includes/class-screens.php:649
+#: includes/class-screens.php:701
+#: includes/class-screens.php:734
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-admin.php:194
+msgid "Discard"
+msgstr ""
+
+#: includes/class-admin.php:217
+#: includes/class-admin.php:296
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-admin.php:274
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-admin.php:315
+msgid "Publish at least one product first, so the test has something to show."
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/class-admin.php:319
+#, php-format
+msgid "Test email sent to %s."
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/class-admin.php:319
+msgid "The email could not be sent. Check that your site can send email."
+msgstr ""
+
+#. translators: %s: WhatsApp phone number.
+#: includes/class-admin.php:328
+#, php-format
+msgid "Connected to %s."
+msgstr ""
+
+#: includes/class-admin.php:333
+msgid "Template sent to Meta for review. Refresh the status in a few minutes."
+msgstr ""
+
+#. translators: %s: review status.
+#: includes/class-admin.php:339
+#, php-format
+msgid "Review status: %s"
+msgstr ""
+
+#: includes/class-admin.php:345
+msgid "Enter the number in international form, starting with +."
+msgstr ""
+
+#. translators: %s: store name.
+#: includes/class-admin.php:348
+#, php-format
+msgid "Test message from %s."
+msgstr ""
+
+#: includes/class-admin.php:349
+msgid "Test SMS sent."
+msgstr ""
+
+#: includes/class-admin.php:354
+msgid "Reminder check finished."
+msgstr ""
+
+#: includes/class-admin.php:359
+msgid "Clean-up finished."
+msgstr ""
+
+#: includes/class-admin.php:362
+msgid "Unknown action."
+msgstr ""
+
+#: includes/class-capture.php:53
+msgid "Send me order reminders on WhatsApp or SMS"
+msgstr ""
+
+#: includes/class-capture.php:62
+msgid "We may send you a reminder about this order."
+msgstr ""
+
+#: includes/class-capture.php:75
+#: includes/class-capture.php:106
+#: includes/class-screens.php:745
+msgid "Send me a reminder if I do not finish my order"
+msgstr ""
+
+#: includes/class-channel-email.php:75
+#: includes/class-screens.php:535
+msgid "Complete my order with the discount"
+msgstr ""
+
+#: includes/class-channel-email.php:75
+#: includes/class-screens.php:535
+msgid "Complete my order"
+msgstr ""
+
+#: includes/class-channel-email.php:81
+#: includes/class-screens.php:533
+#: includes/class-screens.php:570
+msgid "Your discount code"
+msgstr ""
+
+#. translators: %s: store name.
+#: includes/class-channel-email.php:88
+#: includes/class-screens.php:537
+#, php-format
+msgid "You received this email because you started an order at %s."
+msgstr ""
+
+#. translators: %s: store name.
+#: includes/class-channel-email.php:89
+#: includes/class-screens.php:537
+msgid "Do not send me order reminders"
+msgstr ""
+
+#. translators: %s: opt-out link.
+#: includes/class-channel-sms.php:37
+#, php-format
+msgid "Stop: %s"
+msgstr ""
+
+#: includes/class-channel-whatsapp.php:114
+msgid "Add the business account id and the access token first."
+msgstr ""
+
+#: includes/class-channel-whatsapp.php:167
+msgid "Add the business account id first."
+msgstr ""
+
+#: includes/class-channels.php:27
+msgid "there"
+msgstr ""
+
+#. translators: 1: comma separated product names, 2: last product name.
+#. translators: 1: product name, 2: product name.
+#: includes/class-channels.php:53
+#: includes/class-screens.php:44
+#, php-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#. translators: %d: cart id.
+#: includes/class-coupons.php:49
+#, php-format
+msgid "ASKSERV Cart Recovery, cart #%d"
+msgstr ""
+
+#: includes/class-privacy.php:35
+msgid "When you enter your email or phone at checkout and do not finish the order, we save your cart (products, email, phone if you agreed to WhatsApp or SMS reminders, and first name) to send you up to three reminders. We stop when you order, when you use the link to stop reminders, or after a few days. Saved carts are deleted automatically after a set period."
+msgstr ""
+
+#: includes/class-privacy.php:47
+#: includes/class-privacy.php:61
+#: includes/class-privacy.php:90
+msgid "Abandoned carts"
+msgstr ""
+
+#: includes/class-privacy.php:94
+msgid "Email"
+msgstr ""
+
+#: includes/class-privacy.php:98
+msgid "Phone"
+msgstr ""
+
+#: includes/class-privacy.php:102
+#: includes/class-screens.php:438
+msgid "Products"
+msgstr ""
+
+#: includes/class-privacy.php:106
+msgid "Saved on"
+msgstr ""
+
+#: includes/class-privacy.php:110
+msgid "Status"
+msgstr ""
+
+#: includes/class-recovery.php:112
+msgid "This link has expired. Please open it again from the message."
+msgstr ""
+
+#: includes/class-recovery.php:136
+msgid "Put these items back in your cart and continue to checkout?"
+msgstr ""
+
+#: includes/class-recovery.php:143
+msgid "Restore my cart"
+msgstr ""
+
+#: includes/class-recovery.php:194
+msgid "Some items from your earlier cart are no longer available and were left out."
+msgstr ""
+
+#: includes/class-recovery.php:235
+msgid "Stop order reminders from this store?"
+msgstr ""
+
+#: includes/class-recovery.php:239
+msgid "Stop reminders"
+msgstr ""
+
+#: includes/class-recovery.php:276
+#: includes/class-recovery.php:302
+msgid "Back to the store"
+msgstr ""
+
+#: includes/class-recovery.php:297
+msgid "Done. We will not send you order reminders again."
+msgstr ""
+
+#: includes/class-reports.php:27
+msgid "In progress"
+msgstr ""
+
+#: includes/class-reports.php:28
+msgid "All reminders sent, no order"
+msgstr ""
+
+#: includes/class-reports.php:29
+msgid "Ordered before any reminder"
+msgstr ""
+
+#: includes/class-reports.php:30
+#: includes/class-screens.php:370
+msgid "Recovered"
+msgstr ""
+
+#: includes/class-reports.php:31
+msgid "Ordered, awaiting payment"
+msgstr ""
+
+#: includes/class-reports.php:32
+msgid "Stopped reminders"
+msgstr ""
+
+#: includes/class-reports.php:33
+msgid "Already owns the products"
+msgstr ""
+
+#: includes/class-reports.php:34
+msgid "Reminded recently"
+msgstr ""
+
+#: includes/class-reports.php:35
+msgid "Expired"
+msgstr ""
+
+#. translators: %d: email number.
+#: includes/class-reports.php:154
+#: includes/class-reports.php:158
+#: includes/class-reports.php:199
+#, php-format
+msgid "Email %d"
+msgstr ""
+
+#. translators: %d: email number.
+#: includes/class-reports.php:156
+#, php-format
+msgid "Email %d (coupon)"
+msgstr ""
+
+#: includes/class-reports.php:237
+msgid "Cart saved"
+msgstr ""
+
+#. translators: %s: message name, for example Email 1.
+#: includes/class-reports.php:243
+#, php-format
+msgid "%s sent"
+msgstr ""
+
+#. translators: %s: message name.
+#: includes/class-reports.php:246
+#, php-format
+msgid "Opened the link in %s"
+msgstr ""
+
+#: includes/class-reports.php:248
+msgid "Paid the order"
+msgstr ""
+
+#: includes/class-reports.php:252
+msgid "Next reminder"
+msgstr ""
+
+#: includes/class-reports.php:252
+msgid "Waiting for its time"
+msgstr ""
+
+#: includes/class-screens.php:39
+msgid "Leather bag"
+msgstr ""
+
+#: includes/class-screens.php:41
+msgid "Sara"
+msgstr ""
+
+#: includes/class-screens.php:229
+msgid "Period"
+msgstr ""
+
+#. translators: %s: number of days.
+#: includes/class-screens.php:233
+#, php-format
+msgid "Last %s days"
+msgstr ""
+
+#: includes/class-screens.php:285
+#: includes/class-screens.php:357
+msgid "Recovered revenue per day"
+msgstr ""
+
+#: includes/class-screens.php:337
+msgid "No earlier period to compare yet"
+msgstr ""
+
+#. translators: %s: percentage change.
+#: includes/class-screens.php:339
+#, php-format
+msgid "%s%% compared with the previous period"
+msgstr ""
+
+#: includes/class-screens.php:348
+msgid "Revenue recovered"
+msgstr ""
+
+#. translators: %s: number of orders with the coupon.
+#: includes/class-screens.php:350
+msgid "Orders recovered"
+msgstr ""
+
+#. translators: %s: number of orders with the coupon.
+#: includes/class-screens.php:350
+#, php-format
+msgid "%s with the coupon"
+msgstr ""
+
+#: includes/class-screens.php:351
+msgid "Recovery rate"
+msgstr ""
+
+#: includes/class-screens.php:351
+msgid "Of carts that got a reminder"
+msgstr ""
+
+#. translators: %s: number of reminders sent.
+#: includes/class-screens.php:353
+#: includes/class-screens.php:367
+msgid "Carts saved"
+msgstr ""
+
+#. translators: %s: number of reminders sent.
+#: includes/class-screens.php:353
+#, php-format
+msgid "%s reminders sent"
+msgstr ""
+
+#: includes/class-screens.php:357
+msgid "Orders paid after a reminder, in the store currency."
+msgstr ""
+
+#: includes/class-screens.php:362
+msgid "No recovered revenue in this period yet"
+msgstr ""
+
+#: includes/class-screens.php:362
+msgid "The chart fills in as customers pay after a reminder."
+msgstr ""
+
+#: includes/class-screens.php:365
+msgid "Step by step"
+msgstr ""
+
+#: includes/class-screens.php:365
+msgid "From a saved cart to a paid order."
+msgstr ""
+
+#: includes/class-screens.php:368
+msgid "Got a reminder"
+msgstr ""
+
+#: includes/class-screens.php:369
+msgid "Opened the link"
+msgstr ""
+
+#: includes/class-screens.php:383
+msgid "Latest recovered orders"
+msgstr ""
+
+#: includes/class-screens.php:383
+msgid "And the message that brought the customer back."
+msgstr ""
+
+#: includes/class-screens.php:386
+msgid "No recovered orders yet"
+msgstr ""
+
+#: includes/class-screens.php:386
+msgid "They appear here when a customer pays after a reminder."
+msgstr ""
+
+#: includes/class-screens.php:398
+msgid "Results by message"
+msgstr ""
+
+#: includes/class-screens.php:398
+msgid "Recovered orders by the message that was clicked."
+msgstr ""
+
+#: includes/class-screens.php:423
+msgid "Search by email, phone or name"
+msgstr ""
+
+#: includes/class-screens.php:423
+msgid "Search"
+msgstr ""
+
+#: includes/class-screens.php:424
+#: includes/class-screens.php:438
+msgid "Result"
+msgstr ""
+
+#: includes/class-screens.php:424
+msgid "All results"
+msgstr ""
+
+#: includes/class-screens.php:428
+msgid "Filter"
+msgstr ""
+
+#: includes/class-screens.php:433
+msgid "No carts in this period"
+msgstr ""
+
+#: includes/class-screens.php:433
+msgid "A cart appears here when a customer enters an email or phone at checkout."
+msgstr ""
+
+#: includes/class-screens.php:438
+msgid "Customer"
+msgstr ""
+
+#: includes/class-screens.php:438
+msgid "Cart total"
+msgstr ""
+
+#: includes/class-screens.php:438
+msgid "Last activity"
+msgstr ""
+
+#: includes/class-screens.php:438
+msgid "Reminders"
+msgstr ""
+
+#: includes/class-screens.php:468
+msgid "Cart details"
+msgstr ""
+
+#: includes/class-screens.php:468
+#: includes/class-screens.php:817
+msgid "Close"
+msgstr ""
+
+#: includes/class-screens.php:470
+msgid "Order"
+msgstr ""
+
+#: includes/class-screens.php:471
+msgid "What happened with this cart"
+msgstr ""
+
+#: includes/class-screens.php:480
+msgid "15 minutes after the last activity"
+msgstr ""
+
+#: includes/class-screens.php:481
+msgid "6 hours after the last activity, with the coupon"
+msgstr ""
+
+#: includes/class-screens.php:482
+msgid "24 hours after the last activity"
+msgstr ""
+
+#: includes/class-screens.php:496
+msgid "Reminder sequence"
+msgstr ""
+
+#: includes/class-screens.php:496
+msgid "Three messages, counted from the customer's last activity. They stop as soon as the customer orders."
+msgstr ""
+
+#: includes/class-screens.php:501
+#: includes/class-screens.php:611
+#: includes/class-screens.php:736
+#: includes/class-screens.php:738
+msgid "On"
+msgstr ""
+
+#: includes/class-screens.php:501
+#: includes/class-screens.php:784
+#: includes/class-screens.php:786
+msgid "Off"
+msgstr ""
+
+#. translators: %s: message number.
+#: includes/class-screens.php:511
+#: includes/class-screens.php:646
+#: includes/class-screens.php:695
+#, php-format
+msgid "Message %s"
+msgstr ""
+
+#: includes/class-screens.php:512
+msgid "Subject"
+msgstr ""
+
+#: includes/class-screens.php:513
+msgid "Text"
+msgstr ""
+
+#: includes/class-screens.php:514
+msgid "Click a field to add it where the cursor is:"
+msgstr ""
+
+#. translators: %s: message number.
+#: includes/class-screens.php:523
+#, php-format
+msgid "Send me a test of message %s"
+msgstr ""
+
+#: includes/class-screens.php:529
+msgid "Live preview"
+msgstr ""
+
+#: includes/class-screens.php:529
+msgid "How the email reaches a customer. It changes as you type."
+msgstr ""
+
+#: includes/class-screens.php:530
+msgid "Subject:"
+msgstr ""
+
+#: includes/class-screens.php:551
+msgid "Personal coupon"
+msgstr ""
+
+#: includes/class-screens.php:551
+msgid "Created with message 2, for the customer's email only, single use."
+msgstr ""
+
+#: includes/class-screens.php:554
+msgid "Discount type"
+msgstr ""
+
+#: includes/class-screens.php:556
+msgid "Percentage"
+msgstr ""
+
+#: includes/class-screens.php:557
+msgid "Fixed amount"
+msgstr ""
+
+#: includes/class-screens.php:561
+msgid "Amount"
+msgstr ""
+
+#: includes/class-screens.php:562
+msgid "Valid for (hours)"
+msgstr ""
+
+#: includes/class-screens.php:564
+msgid "Minimum cart total"
+msgstr ""
+
+#: includes/class-screens.php:564
+msgid "0 means no minimum."
+msgstr ""
+
+#: includes/class-screens.php:565
+msgid "Leave sale items out"
+msgstr ""
+
+#: includes/class-screens.php:565
+msgid "Items that are already discounted keep their price."
+msgstr ""
+
+#: includes/class-screens.php:569
+msgid "Coupon preview"
+msgstr ""
+
+#: includes/class-screens.php:569
+msgid "Applied automatically when the customer opens the link."
+msgstr ""
+
+#: includes/class-screens.php:570
+msgid "off"
+msgstr ""
+
+#. translators: %s: number of hours.
+#: includes/class-screens.php:572
+#, php-format
+msgid "Valid %s hours · single use"
+msgstr ""
+
+#: includes/class-screens.php:573
+msgid "Unused expired coupons"
+msgstr ""
+
+#: includes/class-screens.php:573
+msgid "Moved to the trash 7 days after they expire"
+msgstr ""
+
+#: includes/class-screens.php:586
+msgid "Approved"
+msgstr ""
+
+#: includes/class-screens.php:587
+msgid "In review"
+msgstr ""
+
+#: includes/class-screens.php:588
+msgid "Rejected"
+msgstr ""
+
+#: includes/class-screens.php:589
+msgid "Paused by Meta"
+msgstr ""
+
+#: includes/class-screens.php:590
+msgid "Not found"
+msgstr ""
+
+#: includes/class-screens.php:592
+msgid "Not sent yet"
+msgstr ""
+
+#: includes/class-screens.php:605
+msgid "WhatsApp reminder"
+msgstr ""
+
+#: includes/class-screens.php:605
+msgid "Sent with the messages you pick below, only to customers who tick the WhatsApp checkbox. Sent from your own WhatsApp Business account on Meta."
+msgstr ""
+
+#: includes/class-screens.php:607
+msgid "Account details"
+msgstr ""
+
+#: includes/class-screens.php:607
+msgid "Saved"
+msgstr ""
+
+#: includes/class-screens.php:607
+msgid "Add the phone number ID, business account ID and token below"
+msgstr ""
+
+#. translators: %s: WhatsApp number.
+#: includes/class-screens.php:609
+msgid "Connection"
+msgstr ""
+
+#. translators: %s: WhatsApp number.
+#: includes/class-screens.php:609
+#, php-format
+msgid "Connected to %s"
+msgstr ""
+
+#. translators: %s: WhatsApp number.
+#: includes/class-screens.php:609
+msgid "Check the connection after saving"
+msgstr ""
+
+#: includes/class-screens.php:610
+msgid "Template approved by Meta"
+msgstr ""
+
+#: includes/class-screens.php:611
+msgid "Sending"
+msgstr ""
+
+#: includes/class-screens.php:611
+msgid "Off until the steps above are done and the switch is on"
+msgstr ""
+
+#: includes/class-screens.php:615
+msgid "Connection details"
+msgstr ""
+
+#: includes/class-screens.php:618
+msgid "Send WhatsApp reminders"
+msgstr ""
+
+#: includes/class-screens.php:620
+msgid "Phone number ID"
+msgstr ""
+
+#: includes/class-screens.php:621
+msgid "Business account ID"
+msgstr ""
+
+#: includes/class-screens.php:625
+msgid "Permanent access token"
+msgstr ""
+
+#: includes/class-screens.php:630
+#: includes/class-screens.php:689
+msgid "Leave as is to keep the saved token."
+msgstr ""
+
+#: includes/class-screens.php:635
+msgid "Message language"
+msgstr ""
+
+#: includes/class-screens.php:641
+msgid "Template name"
+msgstr ""
+
+#: includes/class-screens.php:643
+#: includes/class-screens.php:692
+msgid "Send with"
+msgstr ""
+
+#: includes/class-screens.php:651
+msgid "Check the connection"
+msgstr ""
+
+#: includes/class-screens.php:652
+msgid "Send the template for review"
+msgstr ""
+
+#: includes/class-screens.php:653
+msgid "Refresh the review status"
+msgstr ""
+
+#: includes/class-screens.php:658
+msgid "On the customer's phone"
+msgstr ""
+
+#: includes/class-screens.php:658
+msgid "The text Meta reviews and approves."
+msgstr ""
+
+#: includes/class-screens.php:671
+msgid "SMS reminders"
+msgstr ""
+
+#: includes/class-screens.php:671
+msgid "Sent with your Twilio account to customers who agreed to reminders by message."
+msgstr ""
+
+#: includes/class-screens.php:673
+msgid "Off until you add your Twilio details and switch it on."
+msgstr ""
+
+#: includes/class-screens.php:677
+msgid "Send SMS reminders"
+msgstr ""
+
+#: includes/class-screens.php:679
+msgid "Account SID"
+msgstr ""
+
+#: includes/class-screens.php:680
+msgid "Sender number or name"
+msgstr ""
+
+#: includes/class-screens.php:684
+msgid "Auth token"
+msgstr ""
+
+#: includes/class-screens.php:698
+msgid "Message text"
+msgstr ""
+
+#. translators: %s: number of characters (filled in live).
+#: includes/class-screens.php:700
+#, php-format
+msgid "%s characters. A link to stop reminders is added at the end."
+msgstr ""
+
+#: includes/class-screens.php:702
+msgid "Send a test"
+msgstr ""
+
+#: includes/class-screens.php:702
+msgid "Test phone number"
+msgstr ""
+
+#: includes/class-screens.php:705
+msgid "Preview"
+msgstr ""
+
+#: includes/class-screens.php:705
+msgid "Longer texts cost more with Twilio."
+msgstr ""
+
+#: includes/class-screens.php:717
+msgid "At the email field"
+msgstr ""
+
+#: includes/class-screens.php:722
+msgid "How customers are told"
+msgstr ""
+
+#: includes/class-screens.php:724
+msgid "A short note"
+msgstr ""
+
+#: includes/class-screens.php:725
+msgid "A checkbox"
+msgstr ""
+
+#: includes/class-screens.php:728
+msgid "With a note, the cart is saved when the email is typed. With a checkbox, only when the customer ticks it."
+msgstr ""
+
+#: includes/class-screens.php:730
+msgid "One reminder series per customer every (days)"
+msgstr ""
+
+#: includes/class-screens.php:730
+msgid "0 turns this off."
+msgstr ""
+
+#: includes/class-screens.php:731
+msgid "Delete saved carts after (days)"
+msgstr ""
+
+#: includes/class-screens.php:733
+msgid "When the plugin is deleted"
+msgstr ""
+
+#: includes/class-screens.php:733
+msgid "Delete its tables and settings too."
+msgstr ""
+
+#: includes/class-screens.php:735
+msgid "Connected to the WordPress personal data export and erase tools"
+msgstr ""
+
+#: includes/class-screens.php:737
+msgid "Suggested text added to the privacy policy guide"
+msgstr ""
+
+#: includes/class-screens.php:742
+msgid "Checkout preview"
+msgstr ""
+
+#: includes/class-screens.php:742
+msgid "What the customer sees, with the saved choice."
+msgstr ""
+
+#: includes/class-screens.php:743
+msgid "Contact information"
+msgstr ""
+
+#: includes/class-screens.php:771
+msgid "Health"
+msgstr ""
+
+#: includes/class-screens.php:771
+msgid "Everything reminders need to go out on time."
+msgstr ""
+
+#. translators: %s: time ago.
+#: includes/class-screens.php:774
+#: includes/class-screens.php:777
+msgid "Reminder schedule"
+msgstr ""
+
+#: includes/class-screens.php:774
+msgid "Waiting for the first run (within a few minutes)"
+msgstr ""
+
+#: includes/class-screens.php:774
+msgid "Starting"
+msgstr ""
+
+#. translators: %s: time ago.
+#: includes/class-screens.php:777
+#, php-format
+msgid "Last run %s ago"
+msgstr ""
+
+#. translators: %s: time ago.
+#: includes/class-screens.php:777
+msgid "Stopped"
+msgstr ""
+
+#. translators: %s: time ago.
+#: includes/class-screens.php:780
+msgid "Emails"
+msgstr ""
+
+#. translators: %s: time ago.
+#: includes/class-screens.php:780
+#, php-format
+msgid "Last reminder sent %s ago"
+msgstr ""
+
+#. translators: %s: time ago.
+#: includes/class-screens.php:780
+msgid "No reminder sent yet"
+msgstr ""
+
+#. translators: %s: time ago.
+#: includes/class-screens.php:780
+#: includes/class-screens.php:782
+#: includes/class-screens.php:786
+msgid "Ready"
+msgstr ""
+
+#: includes/class-screens.php:782
+msgid "Needs attention"
+msgstr ""
+
+#: includes/class-screens.php:784
+msgid "Switched off"
+msgstr ""
+
+#: includes/class-screens.php:786
+msgid "Twilio connected"
+msgstr ""
+
+#: includes/class-screens.php:786
+msgid "No Twilio details yet"
+msgstr ""
+
+#. translators: %s: number of saved carts.
+#: includes/class-screens.php:788
+msgid "Database"
+msgstr ""
+
+#. translators: %s: number of saved carts.
+#: includes/class-screens.php:788
+#, php-format
+msgid "%s saved carts, cleaned up daily"
+msgstr ""
+
+#. translators: %s: number of saved carts.
+#: includes/class-screens.php:788
+msgid "Healthy"
+msgstr ""
+
+#: includes/class-screens.php:789
+msgid "Checkout page"
+msgstr ""
+
+#: includes/class-screens.php:789
+msgid "Checkout block found"
+msgstr ""
+
+#: includes/class-screens.php:789
+msgid "Classic checkout found"
+msgstr ""
+
+#: includes/class-screens.php:789
+msgid "Supported"
+msgstr ""
+
+#: includes/class-screens.php:793
+msgid "Tools"
+msgstr ""
+
+#: includes/class-screens.php:794
+msgid "Send me a test of message 2"
+msgstr ""
+
+#: includes/class-screens.php:795
+msgid "Run the reminder check now"
+msgstr ""
+
+#: includes/class-screens.php:796
+msgid "Clean up now"
+msgstr ""
+
+#: includes/class-screens.php:797
+msgid "Plugin version"
+msgstr ""
+
+#: includes/class-screens.php:810
+msgid "Ready in three steps"
+msgstr ""
+
+#: includes/class-screens.php:810
+msgid "The plugin already works with sensible defaults. These steps make it yours."
+msgstr ""
+
+#: includes/class-screens.php:812
+msgid "Read the three messages"
+msgstr ""
+
+#: includes/class-screens.php:812
+msgid "Change any text, or keep the defaults."
+msgstr ""
+
+#. translators: %s: hours.
+#: includes/class-screens.php:812
+#: includes/class-screens.php:813
+msgid "Open"
+msgstr ""
+
+#: includes/class-screens.php:813
+msgid "Check the coupon"
+msgstr ""
+
+#. translators: %s: hours.
+#: includes/class-screens.php:813
+#, php-format
+msgid "%s hours"
+msgstr ""
+
+#. translators: %s: hours.
+#: includes/class-screens.php:814
+msgid "Send yourself a test"
+msgstr ""
+
+#. translators: %s: hours.
+#: includes/class-screens.php:814
+msgid "Message 2 arrives in your inbox as customers will see it."
+msgstr ""
+
+#: includes/class-screens.php:816
+msgid "Send me the test"
+msgstr ""
+
+#. translators: {product} is replaced with the product name.
+#: includes/class-settings.php:184
+msgid "Your order is waiting: {product}"
+msgstr ""
+
+#. translators: {discount} is replaced with the discount, for example 10%.
+#: includes/class-settings.php:186
+msgid "{discount} off your order, for a limited time"
+msgstr ""
+
+#: includes/class-settings.php:187
+msgid "Last reminder: your discount ends soon"
+msgstr ""
+
+#: includes/class-settings.php:211
+msgid ""
+"Hi {first_name},\n"
+"\n"
+"You started an order for {products} but did not finish it. Everything is still in your cart, and you can complete it from the button below."
+msgstr ""
+
+#: includes/class-settings.php:212
+msgid ""
+"Hi {first_name},\n"
+"\n"
+"Your order for {products} is still waiting. Here is {discount} off with the code {coupon}, valid until {coupon_expiry}. It is applied for you when you open the button below."
+msgstr ""
+
+#: includes/class-settings.php:213
+msgid ""
+"Hi {first_name},\n"
+"\n"
+"This is our last reminder about your order for {products}. Your code {coupon} ends on {coupon_expiry}."
+msgstr ""
+
+#: includes/class-settings.php:234
+msgid "{store}: your order for {product} is waiting. Complete it here: {link}"
+msgstr ""
