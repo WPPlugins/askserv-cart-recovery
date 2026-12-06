@@ -19,6 +19,7 @@ foreach ( array( 'carts', 'events', 'optout' ) as $askserv_cr_table ) {
 delete_option( 'askserv_cr_settings' );
 delete_option( 'askserv_cr_db_version' );
 delete_option( 'askserv_cr_last_tick' );
+delete_option( 'askserv_cr_installed' );
 
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
 	as_unschedule_all_actions( 'askserv_cr_tick', array(), 'askserv-cart-recovery' );

@@ -4,7 +4,7 @@ Tags: abandoned cart, woocommerce, cart recovery, whatsapp, coupon
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ Yes. Each cart keeps the currency the customer saw, and reminders show the total
 7. Status and tools: health checks and one-click tests.
 
 == Changelog ==
+
+= 1.0.5 =
+* A small review link at the bottom of the plugin screens, and a one-time review card on the Results tab after the first recovered order (or after two weeks). Maybe later hides it for two weeks; I already did hides it for good.
 
 = 1.0.4 =
 * Reminder links now open a short confirmation page; the cart is restored only after the customer presses Restore my cart.

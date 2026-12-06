@@ -37,4 +37,4 @@ if ( ! function_exists( 'askserv_ui_register' ) ) {
 	add_action( 'plugins_loaded', 'askserv_ui_load', 1 );
 }
 
-askserv_ui_register( '1.1.0', __DIR__, plugin_dir_url( __FILE__ ) );
+askserv_ui_register( '1.2.0', __DIR__, plugin_dir_url( __FILE__ ) );

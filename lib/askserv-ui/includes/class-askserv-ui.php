@@ -58,6 +58,7 @@ final class ASKSERV_UI {
 		self::$dir     = untrailingslashit( $dir );
 		self::$url     = trailingslashit( $url );
 		add_action( 'wp_ajax_asui_theme', array( __CLASS__, 'ajax_theme' ) );
+		add_action( 'wp_ajax_asui_review', array( __CLASS__, 'ajax_review' ) );
 	}
 
 	/**
@@ -79,8 +80,9 @@ final class ASKSERV_UI {
 			'askserv-ui',
 			'asuiConfig',
 			array(
-				'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-				'themeNonce' => wp_create_nonce( 'asui_theme' ),
+				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+				'themeNonce'  => wp_create_nonce( 'asui_theme' ),
+				'reviewNonce' => wp_create_nonce( 'asui_review' ),
 			)
 		);
 	}
@@ -125,6 +127,7 @@ final class ASKSERV_UI {
 			'x'               => true,
 			'y'               => true,
 			'transform'       => true,
+			'class'           => true,
 		);
 		return array(
 			'svg'    => array(
@@ -516,5 +519,144 @@ final class ASKSERV_UI {
 			echo '<span>' . esc_html( $detail ) . '</span>';
 		}
 		echo '</div>';
+	}
+
+	/* ------------------------------------------------------------ reviews */
+
+	/**
+	 * Review choices of the current user, per plugin slug.
+	 *
+	 * @return array slug => array( state => later|done, until => timestamp ).
+	 */
+	private static function review_states() {
+		$states = get_user_meta( get_current_user_id(), 'askserv_ui_review', true );
+		return is_array( $states ) ? $states : array();
+	}
+
+	/**
+	 * Whether the review card may show for a plugin: not rated yet and not snoozed.
+	 *
+	 * @param string $slug WordPress.org slug.
+	 * @return bool
+	 */
+	public static function review_due( $slug ) {
+		$states = self::review_states();
+		if ( empty( $states[ $slug ] ) ) {
+			return true;
+		}
+		$state = $states[ $slug ];
+		if ( isset( $state['state'] ) && 'done' === $state['state'] ) {
+			return false;
+		}
+		return empty( $state['until'] ) || time() >= (int) $state['until'];
+	}
+
+	/**
+	 * WordPress.org review and support links for a slug.
+	 *
+	 * @param string $slug Slug.
+	 * @return array review, support.
+	 */
+	private static function review_links( $slug ) {
+		$base = 'https://wordpress.org/support/plugin/' . rawurlencode( $slug ) . '/';
+		return array(
+			'review'  => $base . 'reviews/#new-post',
+			'support' => $base,
+		);
+	}
+
+	/**
+	 * The review card: shown once at a moment the plugin chooses (call it only when review_due() is true).
+	 * The card itself does not decide when; it only prints and records the answer.
+	 *
+	 * @param array $args slug, title, figure, figure_note, text, rate, later, done, issue, support, close, thanks_later, thanks_done, thanks_rate, art (SVG markup, optional).
+	 */
+	public static function review_card( array $args ) {
+		$a = wp_parse_args(
+			$args,
+			array(
+				'slug'         => '',
+				'title'        => 'Enjoying this plugin?',
+				'figure'       => '',
+				'figure_note'  => '',
+				'text'         => 'A review on WordPress.org helps other store owners find it. It takes about a minute.',
+				'rate'         => 'Leave a review',
+				'later'        => 'Maybe later',
+				'done'         => 'I already did',
+				'issue'        => 'Something not working?',
+				'support'      => 'Open a support topic',
+				'close'        => 'Close',
+				'thanks_later' => 'We will remind you in two weeks.',
+				'thanks_done'  => 'Thank you! We won’t ask again.',
+				'thanks_rate'  => 'Thank you! The review page is open.',
+				'art'          => '',
+			)
+		);
+		if ( '' === $a['slug'] ) {
+			return;
+		}
+		$links = self::review_links( $a['slug'] );
+		$art   = '' !== $a['art'] ? $a['art'] : '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="asui-review-ring"/><path class="asui-review-star" d="M60 30l8.8 18 19.8 2.9-14.3 13.9 3.4 19.7L60 75.2l-17.7 9.3 3.4-19.7-14.3-13.9 19.8-2.9z"/></svg>';
+
+		echo '<section class="asui-card asui-review" data-asui-review="' . esc_attr( $a['slug'] ) . '" data-asui-thanks-later="' . esc_attr( $a['thanks_later'] ) . '" data-asui-thanks-done="' . esc_attr( $a['thanks_done'] ) . '" data-asui-thanks-rate="' . esc_attr( $a['thanks_rate'] ) . '">';
+		echo '<button type="button" class="asui-review-x" data-asui-review-act="later" aria-label="' . esc_attr( $a['close'] ) . '">&times;</button>';
+		echo '<div class="asui-review-art">' . wp_kses( $art, self::svg_kses() ) . '</div><div class="asui-review-main">';
+		echo '<h2 class="asui-card-title">' . esc_html( $a['title'] ) . '</h2>';
+		if ( '' !== $a['figure'] ) {
+			echo '<p class="asui-review-fig"><b>' . esc_html( $a['figure'] ) . '</b> ' . esc_html( $a['figure_note'] ) . '</p>';
+		}
+		echo '<p class="asui-review-text">' . esc_html( $a['text'] ) . '</p><div class="asui-review-actions">';
+		echo '<a class="asui-btn is-accent" href="' . esc_url( $links['review'] ) . '" target="_blank" rel="noopener noreferrer" data-asui-review-act="rate"><span class="asui-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> ' . esc_html( $a['rate'] ) . '</a>';
+		echo '<button type="button" class="asui-btn is-ghost" data-asui-review-act="later">' . esc_html( $a['later'] ) . '</button>';
+		echo '<button type="button" class="asui-btn is-ghost" data-asui-review-act="done">' . esc_html( $a['done'] ) . '</button>';
+		echo '</div><p class="asui-review-help">' . esc_html( $a['issue'] ) . ' <a href="' . esc_url( $links['support'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $a['support'] ) . '</a></p>';
+		echo '</div></section>';
+	}
+
+	/**
+	 * The slim review strip, shown on every screen of the plugin from day one. Call it just before close().
+	 *
+	 * @param array $args slug, text, button.
+	 */
+	public static function review_strip( array $args ) {
+		$a = wp_parse_args(
+			$args,
+			array(
+				'slug'   => '',
+				'text'   => 'Enjoying this plugin? A quick review helps a lot.',
+				'button' => 'Rate on WordPress.org',
+			)
+		);
+		if ( '' === $a['slug'] ) {
+			return;
+		}
+		$links = self::review_links( $a['slug'] );
+		echo '<div class="asui-rate-strip"><span class="asui-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="asui-rate-text">' . esc_html( $a['text'] ) . '</span>';
+		echo '<a class="asui-rate-link" href="' . esc_url( $links['review'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $a['button'] ) . '</a></div>';
+	}
+
+	/**
+	 * Records the review answer of the current user: later (two weeks) or done (rated, never ask again).
+	 */
+	public static function ajax_review() {
+		check_ajax_referer( 'asui_review', 'nonce' );
+		if ( ! is_user_logged_in() ) {
+			wp_send_json_error();
+		}
+		$slug = isset( $_POST['slug'] ) ? sanitize_key( wp_unslash( $_POST['slug'] ) ) : '';
+		$act  = isset( $_POST['act'] ) ? sanitize_key( wp_unslash( $_POST['act'] ) ) : '';
+		if ( '' === $slug || ! in_array( $act, array( 'later', 'done', 'rate' ), true ) ) {
+			wp_send_json_error();
+		}
+		$states          = self::review_states();
+		$states[ $slug ] = 'later' === $act ? array(
+			'state' => 'later',
+			'until' => time() + 14 * DAY_IN_SECONDS,
+		) : array(
+			'state' => 'done',
+			'until' => 0,
+		);
+		update_user_meta( get_current_user_id(), 'askserv_ui_review', $states );
+		wp_send_json_success();
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ASKSERV Cart Recovery
  * Description:       Recovers abandoned WooCommerce carts with reminder emails, a personal coupon, WhatsApp and SMS, and a clear report of the money that came back.
- * Version:           1.0.4
+ * Version:           1.0.5
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ASKSERV_CR_VERSION', '1.0.4' );
+define( 'ASKSERV_CR_VERSION', '1.0.5' );
 define( 'ASKSERV_CR_FILE', __FILE__ );
 define( 'ASKSERV_CR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ASKSERV_CR_URL', plugin_dir_url( __FILE__ ) );

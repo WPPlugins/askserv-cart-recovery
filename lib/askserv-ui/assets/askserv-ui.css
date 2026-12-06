@@ -282,3 +282,30 @@
 @media (max-width: 1100px) { .asui-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .asui-gside, .asui-g3 { grid-template-columns: 1fr; } }
 @media (max-width: 782px) { .asui { margin-inline-start: -10px; padding: 14px 12px 96px; } .asui-g2, .asui-g4 { grid-template-columns: 1fr; } .asui-savebar { inset-inline-start: 0; } .asui-drawer { top: 46px; } .asui-bar-row { grid-template-columns: 96px 1fr 44px; } }
 @media (prefers-reduced-motion: reduce) { .asui * { transition: none !important; } }
+
+/* Review card and strip (1.2.0) */
+.asui .asui-review { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; padding: 22px 24px; }
+.asui .asui-review[hidden] { display: none; }
+.asui .asui-review-art { width: 104px; height: 104px; }
+.asui .asui-review-art svg { width: 100%; height: 100%; display: block; }
+.asui .asui-review-ring { fill: var(--asui-ok-soft); }
+.asui .asui-review-star { fill: var(--asui-warn); }
+.asui .asui-review-ink { stroke: var(--asui-ink); fill: none; }
+.asui .asui-review-dot { fill: var(--asui-ink); }
+.asui .asui-review-back { stroke: var(--asui-ok); fill: none; }
+.asui .asui-review .asui-card-title { margin: 0 0 6px; }
+.asui .asui-review-fig { margin: 0 0 6px; color: var(--asui-muted); }
+.asui .asui-review-fig b { color: var(--asui-ok-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.asui .asui-review-text { margin: 0 0 14px; max-width: 62ch; }
+.asui .asui-review-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.asui .asui-review-actions .asui-btn { min-height: 38px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.asui .asui-review-actions .asui-btn.is-accent:hover, .asui .asui-review-actions .asui-btn.is-accent:focus { color: #fff; filter: brightness(1.06); }
+.asui .asui-stars { letter-spacing: 1px; font-size: 13px; color: #ffd166; line-height: 1; }
+.asui .asui-review-help { margin: 12px 0 0; font-size: 13px; color: var(--asui-muted); }
+.asui .asui-review-help a { color: var(--asui-ink); }
+.asui .asui-review-x { position: absolute; top: 8px; inset-inline-end: 8px; width: 34px; height: 34px; border: 0; background: transparent; color: var(--asui-muted); font-size: 22px; line-height: 1; border-radius: 8px; cursor: pointer; }
+.asui .asui-review-x:hover { background: var(--asui-line); color: var(--asui-ink); }
+.asui .asui-rate-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; margin-top: 20px; padding: 9px 14px; border: 1px solid var(--asui-line); border-radius: 10px; background: var(--asui-panel); font-size: 13px; color: var(--asui-muted); }
+.asui .asui-rate-strip .asui-stars { color: #e9a800; }
+.asui .asui-rate-link { color: var(--asui-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .asui .asui-review { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; } .asui .asui-review-art { width: 72px; height: 72px; } .asui .asui-review-actions .asui-btn { flex: 1 1 auto; justify-content: center; } }

@@ -36,6 +36,7 @@ class Install {
 		}
 		self::create_tables();
 		Settings::ensure_defaults();
+		add_option( 'askserv_cr_installed', time(), '', false );
 		update_option( 'askserv_cr_db_version', self::DB_VERSION, false );
 	}
 

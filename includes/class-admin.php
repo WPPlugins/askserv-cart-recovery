@@ -184,9 +184,13 @@ class Admin {
 				'sample'   => Screens::sample(),
 			)
 		);
+		if ( 'dash' === $tab ) {
+			self::review_card();
+		}
 		$method = 'tab_' . $tab;
 		Screens::$method();
 		Screens::guide();
+		self::review_strip();
 		\ASKSERV_UI::close(
 			array(
 				'unsaved' => __( 'You have unsaved changes.', 'askserv-cart-recovery' ),
@@ -360,5 +364,84 @@ class Admin {
 				break;
 		}
 		self::back( 'bad', __( 'Unknown action.', 'askserv-cart-recovery' ), $tab );
+	}
+
+	/**
+	 * WordPress.org slug used for the review links.
+	 */
+	const WPORG_SLUG = 'askserv-cart-recovery';
+
+	/**
+	 * The review card on the Results tab: once the first cart comes back, or after 14 days.
+	 * Snoozed or rated answers are kept per user by ASKSERV UI.
+	 */
+	private static function review_card() {
+		if ( ! method_exists( '\ASKSERV_UI', 'review_card' ) || ! \ASKSERV_UI::review_due( self::WPORG_SLUG ) ) {
+			return;
+		}
+		$installed = (int) get_option( 'askserv_cr_installed', 0 );
+		if ( ! $installed ) {
+			$installed = time();
+			add_option( 'askserv_cr_installed', $installed, '', false );
+		}
+		$t         = Reports::totals( 3650 );
+		$recovered = (int) $t['recovered'];
+		if ( $recovered < 1 && time() - $installed < 14 * DAY_IN_SECONDS ) {
+			return;
+		}
+
+		if ( $recovered > 0 ) {
+			$title = 1 === $recovered
+				? __( 'Cart Recovery brought back your first order', 'askserv-cart-recovery' )
+				/* translators: %s: number of recovered orders. */
+				: sprintf( _n( 'Cart Recovery has brought back %s order', 'Cart Recovery has brought back %s orders', $recovered, 'askserv-cart-recovery' ), number_format_i18n( $recovered ) );
+			$figure = sprintf(
+				/* translators: 1: number of recovered orders, 2: recovered revenue. */
+				_n( '%1$s order · %2$s', '%1$s orders · %2$s', $recovered, 'askserv-cart-recovery' ),
+				number_format_i18n( $recovered ),
+				Reports::money_text( $t['money'] )
+			);
+			$note = __( 'recovered from abandoned carts so far', 'askserv-cart-recovery' );
+		} else {
+			$title  = __( 'Two weeks with Cart Recovery', 'askserv-cart-recovery' );
+			$figure = '';
+			$note   = '';
+		}
+
+		\ASKSERV_UI::review_card(
+			array(
+				'slug'         => self::WPORG_SLUG,
+				'title'        => $title,
+				'figure'       => $figure,
+				'figure_note'  => $note,
+				'text'         => __( 'If Cart Recovery is helping your store, a review on WordPress.org helps other store owners find it. It takes about a minute.', 'askserv-cart-recovery' ),
+				'rate'         => __( 'Leave a review', 'askserv-cart-recovery' ),
+				'later'        => __( 'Maybe later', 'askserv-cart-recovery' ),
+				'done'         => __( 'I already did', 'askserv-cart-recovery' ),
+				'issue'        => __( 'Something not working?', 'askserv-cart-recovery' ),
+				'support'      => __( 'Open a support topic', 'askserv-cart-recovery' ),
+				'close'        => __( 'Close', 'askserv-cart-recovery' ),
+				'thanks_later' => __( 'We will remind you in two weeks.', 'askserv-cart-recovery' ),
+				'thanks_done'  => __( 'Thank you! We won’t ask again.', 'askserv-cart-recovery' ),
+				'thanks_rate'  => __( 'Thank you! The review page is open.', 'askserv-cart-recovery' ),
+				'art'          => '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="asui-review-ring"/><path class="asui-review-ink" d="M30 40h10l9 34h32l8-24H45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="asui-review-dot" cx="53" cy="84" r="5"/><circle class="asui-review-dot" cx="77" cy="84" r="5"/><path class="asui-review-back" d="M88 28a20 20 0 1 1-26 4" stroke-width="4.5" stroke-linecap="round"/><path class="asui-review-back" d="M60 24l3 9 9-3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+			)
+		);
+	}
+
+	/**
+	 * The slim review strip at the bottom of every tab.
+	 */
+	private static function review_strip() {
+		if ( ! method_exists( '\ASKSERV_UI', 'review_strip' ) ) {
+			return;
+		}
+		\ASKSERV_UI::review_strip(
+			array(
+				'slug'   => self::WPORG_SLUG,
+				'text'   => __( 'Enjoying Cart Recovery? A quick review on WordPress.org helps a lot.', 'askserv-cart-recovery' ),
+				'button' => __( 'Rate it', 'askserv-cart-recovery' ),
+			)
+		);
 	}
 }
